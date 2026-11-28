@@ -285,6 +285,29 @@ The report remains available from the Jenkins build page. It is also configured 
 
 For a Jenkins host that does not run Windows batch commands, the pipeline must be adapted to use a Linux agent and Unix shell commands.
 
+### Local Jenkins in Docker (macOS, Linux or Windows)
+
+The `jenkins/` folder runs a preconfigured Jenkins in a container, so no Jenkins installation is needed. It works anywhere Docker Desktop or Docker Engine runs.
+
+| File | Purpose |
+| --- | --- |
+| `jenkins/Dockerfile` | Jenkins LTS image with the Docker CLI and the Pipeline, HTML Publisher and Credentials Binding plugins; skips the setup wizard |
+| `jenkins/docker-compose.yml` | Starts Jenkins on `http://localhost:8080`, mounts the host Docker socket and this project read-only at `/project` |
+| `jenkins/init/01-setup.groovy` | On startup, creates the `playwright-env` secret-file credential from `.env` and the `playwright-tests` pipeline job |
+| `jenkins/Jenkinsfile.docker` | Same stages as `JenkinsFile`, using `sh` because Jenkins runs in a Linux container |
+
+Create `.env` in the project root first, then start Jenkins:
+
+```bash
+docker compose -f jenkins/docker-compose.yml up -d --build
+```
+
+Open `http://localhost:8080`, select `playwright-tests`, and click **Build Now**. When the build finishes, the **Playwright HTML Report** link appears on the build page.
+
+Stop Jenkins with `docker compose -f jenkins/docker-compose.yml down`. Add `-v` to also delete the Jenkins data volume.
+
+This setup is for local use only: Jenkins security is disabled and the port is bound to `127.0.0.1`. The first build downloads the Playwright base image (about 950 MB), so it takes longer than later builds.
+
 ## Configuration
 
 Global configuration is maintained in `playwright.config.js`.

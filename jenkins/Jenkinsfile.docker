@@ -1,0 +1,39 @@
+// Same stages as ../JenkinsFile, using sh because Jenkins runs in a Linux container.
+// The project folder is mounted read-only at /project.
+pipeline {
+    agent any
+
+    environment {
+        IMAGE_NAME     = 'playwright-tests:jenkins-test'
+        CONTAINER_NAME = "playwright-tests-jenkins-${env.BUILD_NUMBER}"
+    }
+
+    stages {
+        stage('Checkout') {
+            steps { sh 'rm -rf src && mkdir src && cp -R /project/. src/ && rm -rf src/node_modules' }
+        }
+
+        stage('Build image') {
+            steps { dir('src') { sh 'docker build -t $IMAGE_NAME .' } }
+        }
+
+        stage('Run tests') {
+            steps {
+                withCredentials([file(credentialsId: 'playwright-env', variable: 'ENV_FILE')]) {
+                    sh 'docker run --env-file "$ENV_FILE" --name $CONTAINER_NAME $IMAGE_NAME'
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            sh 'rm -rf playwright-report'
+            sh 'docker cp $CONTAINER_NAME:/app/reports/html ./playwright-report || true'
+            sh 'docker rm $CONTAINER_NAME >/dev/null 2>&1 || true'
+            publishHTML(target: [reportDir: 'playwright-report', reportFiles: 'index.html',
+                                 reportName: 'Playwright HTML Report',
+                                 keepAll: true, alwaysLinkToLastBuild: true, allowMissing: true])
+        }
+    }
+}
