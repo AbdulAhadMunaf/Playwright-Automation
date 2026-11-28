@@ -1,0 +1,10 @@
+{
+    "invalidCredentials": {
+        "username": "abc123",
+        "password": "111"
+    },
+    "emptyCredentials": {
+        "username": "",
+        "password": ""
+    }
+}

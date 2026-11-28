@@ -1,0 +1,24 @@
+{
+  "validUserId": 1,
+  "invalidUserId": 9999,
+  "expectedFirstUser": {
+    "id": 1,
+    "name": "Leanne Graham",
+    "username": "Bret",
+    "email": "Sincere@april.biz"
+  },
+  "newUser": {
+    "name": "John Doe",
+    "username": "john123",
+    "email": "john.doe@example.com"
+  },
+  "updatedUser": {
+    "id": 1,
+    "name": "John Doe Updated",
+    "username": "john_updated",
+    "email": "john.doe.updated@example.com"
+  },
+  "partialUpdate": {
+    "email": "newemail@example.com"
+  }
+}

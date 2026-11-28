@@ -1,0 +1,42 @@
+{
+  "validSearch": {
+    "location": "Sydney",
+    "hotel": "Hotel Creek",
+    "roomType": "Standard",
+    "numberOfRooms": "1",
+    "checkIn": "10/12/2026",
+    "checkOut": "19/12/2026",
+    "adults": "2",
+    "children": "0"
+  },
+  "missingLocation": {
+    "location": "",
+    "hotel": "Hotel Creek",
+    "roomType": "Standard",
+    "numberOfRooms": "1",
+    "checkIn": "10/12/2026",
+    "checkOut": "19/12/2026",
+    "adults": "2",
+    "children": "0"
+  },
+  "invalidDates": {
+    "location": "Sydney",
+    "hotel": "Hotel Creek",
+    "roomType": "Standard",
+    "numberOfRooms": "1",
+    "checkIn": "29/11/2026",
+    "checkOut": "27/11/2026",
+    "adults": "2",
+    "children": "0"
+  },
+  "missingCheckIn": {
+    "location": "Sydney",
+    "hotel": "Hotel Creek",
+    "roomType": "Standard",
+    "numberOfRooms": "1",
+    "checkIn": "",
+    "checkOut": "29/11/2026",
+    "adults": "2",
+    "children": "0"
+  }
+}
