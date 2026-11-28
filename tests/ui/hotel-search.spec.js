@@ -51,6 +51,15 @@ test('TC07 - Search hotel with invalid dates', async ({ page, searchPage }) => {
 
     await searchPage.searchHotels();
 
+    // Search is blocked and both date errors are shown
+    await expect(page).toHaveURL(/SearchHotel/);
+    await expect(searchPage.checkInDateOrderError).toHaveText(
+        'Check-In Date shall be before than Check-Out Date'
+    );
+    await expect(searchPage.checkOutError).toHaveText(
+        'Check-Out Date shall be after than Check-In Date'
+    );
+
     await page.screenshot({
         path: 'screenshots/TC07-invalid-dates.png',
         fullPage: true

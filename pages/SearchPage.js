@@ -13,7 +13,8 @@ class SearchPage {
         this.checkInDate = page.locator('#datepick_in');
         this.checkOutDate = page.locator('#datepick_out');
 
-        this.checkOutError = page.locator('#datepick_out_span');
+        this.checkInDateOrderError = page.locator('#checkin_span');
+        this.checkOutError = page.locator('#checkout_span');
         this.searchButton = page.locator('#Submit');
         this.checkInError = this.page.getByText(
             'Please Select Check-In Date',

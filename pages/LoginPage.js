@@ -9,6 +9,7 @@ class LoginPage {
         this.passwordInput = page.locator('#password');
         this.loginButton = page.locator('#login');
         this.loginError = page.getByText(/invalid login details/i);
+        this.usernameError = page.locator('#username_span');
     }
 
     

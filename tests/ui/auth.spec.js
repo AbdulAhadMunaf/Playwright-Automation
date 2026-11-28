@@ -52,7 +52,9 @@ test.describe('Authentication Tests', () => {
             emptyCredentials.password
         );
 
-        // await expect(page).toHaveURL('https://adactinhotelapp.com/HotelAppBuild2/');
+        // User stays on the login page and sees a validation message
+        await expect(page).not.toHaveURL(/SearchHotel/);
+        await expect(loginPage.usernameError).toHaveText('Enter Username');
 
     });
 
