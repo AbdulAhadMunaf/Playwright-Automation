@@ -4,8 +4,8 @@
     "hotel": "Hotel Creek",
     "roomType": "Standard",
     "numberOfRooms": "1",
-    "checkIn": "10/12/2026",
-    "checkOut": "19/12/2026",
+    "checkIn": "TODAY+12",
+    "checkOut": "TODAY+21",
     "adults": "2",
     "children": "0"
   },
@@ -14,8 +14,8 @@
     "hotel": "Hotel Creek",
     "roomType": "Standard",
     "numberOfRooms": "1",
-    "checkIn": "10/12/2026",
-    "checkOut": "19/12/2026",
+    "checkIn": "TODAY+12",
+    "checkOut": "TODAY+21",
     "adults": "2",
     "children": "0"
   },
@@ -24,8 +24,8 @@
     "hotel": "Hotel Creek",
     "roomType": "Standard",
     "numberOfRooms": "1",
-    "checkIn": "29/11/2026",
-    "checkOut": "27/11/2026",
+    "checkIn": "TODAY+3",
+    "checkOut": "TODAY+2",
     "adults": "2",
     "children": "0"
   },
@@ -35,7 +35,7 @@
     "roomType": "Standard",
     "numberOfRooms": "1",
     "checkIn": "",
-    "checkOut": "29/11/2026",
+    "checkOut": "TODAY+2",
     "adults": "2",
     "children": "0"
   }

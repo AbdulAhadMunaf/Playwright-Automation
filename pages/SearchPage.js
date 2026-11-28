@@ -1,3 +1,4 @@
+import DateUtils from '../utils/DateUtils.js';
 
 class SearchPage {
     constructor(page) {
@@ -48,8 +49,9 @@ class SearchPage {
             );
         }
 
-        await this.checkInDate.fill(data.checkIn);
-        await this.checkOutDate.fill(data.checkOut);
+        // Dates in test data are relative (e.g. "TODAY+12") so they never expire
+        await this.checkInDate.fill(DateUtils.resolve(data.checkIn));
+        await this.checkOutDate.fill(DateUtils.resolve(data.checkOut));
 
         if (data.adults) {
             await this.adultsDropdown.selectOption(data.adults);
